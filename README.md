@@ -1,4 +1,4 @@
-# NePF Aerospace project page
+# prob_3d_planets
 
 A dependency-free research project page for the IEEE Aerospace submission on neural planetary
 surface reconstruction. It is structured for GitHub Pages and includes deliberate placeholders for
