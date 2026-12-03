@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="title desc">
+  <title id="title">Mars results placeholder</title><desc id="desc">Four labeled panels reserved for Mars reconstruction figures.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25151a"/><stop offset="1" stop-color="#090d16"/></linearGradient>
+    <radialGradient id="mars" cx="58%" cy="40%"><stop stop-color="#f0a076"/><stop offset=".34" stop-color="#ad5843"/><stop offset=".72" stop-color="#553134"/><stop offset="1" stop-color="#192033"/></radialGradient>
+    <radialGradient id="uncertainty" cx="55%" cy="48%"><stop stop-color="#f3c865"/><stop offset=".24" stop-color="#ff765f"/><stop offset=".57" stop-color="#54d7dc"/><stop offset="1" stop-color="#172338"/></radialGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+  </defs>
+  <rect width="1400" height="760" rx="22" fill="url(#bg)"/><rect width="1400" height="760" rx="22" fill="url(#grid)"/>
+  <text x="48" y="60" fill="#ffd7bd" font-family="Arial, sans-serif" font-size="15" letter-spacing="2.5">MARS DATASET · REPLACE WITH FINAL FIGURE</text>
+  <g transform="translate(48 95)">
+    <g><rect width="310" height="560" rx="12" fill="#120f18" stroke="#fff" stroke-opacity=".14"/><rect x="18" y="54" width="274" height="470" rx="7" fill="url(#mars)"/><g fill="none" stroke="#fff" stroke-opacity=".25"><path d="M30 390c58-37 82-105 128-98 49 8 66 89 124 58"/><path d="M30 428c58-37 82-105 128-98 49 8 66 89 124 58"/></g><text x="18" y="33" fill="#fff" font-family="Arial" font-size="13" letter-spacing="1.5">GROUND TRUTH</text></g>
+    <g transform="translate(330)"><rect width="310" height="560" rx="12" fill="#120f18" stroke="#fff" stroke-opacity=".14"/><rect x="18" y="54" width="274" height="470" rx="7" fill="url(#mars)" opacity=".68"/><path d="M32 418c62-108 104-70 141-147 36-74 71-2 105-81" fill="none" stroke="#54d7dc" stroke-width="2"/><text x="18" y="33" fill="#fff" font-family="Arial" font-size="13" letter-spacing="1.5">BASELINE</text></g>
+    <g transform="translate(660)"><rect width="310" height="560" rx="12" fill="#120f18" stroke="#fff" stroke-opacity=".14"/><rect x="18" y="54" width="274" height="470" rx="7" fill="url(#mars)"/><path d="M32 418c62-108 104-70 141-147 36-74 71-2 105-81" fill="none" stroke="#ff765f" stroke-width="2"/><text x="18" y="33" fill="#fff" font-family="Arial" font-size="13" letter-spacing="1.5">OURS</text></g>
+    <g transform="translate(990)"><rect width="310" height="560" rx="12" fill="#120f18" stroke="#fff" stroke-opacity=".14"/><rect x="18" y="54" width="274" height="470" rx="7" fill="url(#uncertainty)"/><g fill="none" stroke="#fff" stroke-opacity=".3"><path d="M40 425c69-153 90-24 145-137 38-78 63 11 88-91"/><path d="M40 452c69-153 90-24 145-137 38-78 63 11 88-91"/></g><text x="18" y="33" fill="#fff" font-family="Arial" font-size="13" letter-spacing="1.5">UNCERTAINTY</text></g>
+  </g>
+  <text x="48" y="706" fill="#fff" fill-opacity=".4" font-family="Arial" font-size="12" letter-spacing="1.5">assets/results/mars-placeholder.svg</text>
+</svg>

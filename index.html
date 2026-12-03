@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- EDIT: Update these metadata fields when the final paper title and URL are available. -->
+    <title>Neural Planetary Fields — IEEE Aerospace Project Page</title>
+    <meta
+      name="description"
+      content="Project page for uncertainty-aware neural reconstruction of planetary surfaces from wide-angle descent imagery."
+    />
+    <meta
+      name="keywords"
+      content="planetary reconstruction, neural fields, digital elevation model, descent imagery, Hapke reflectance, uncertainty"
+    />
+    <meta name="theme-color" content="#0b1120" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Neural Planetary Fields" />
+    <meta
+      property="og:description"
+      content="Physics-aware planetary surface reconstruction from wide-angle descent imagery."
+    />
+    <meta property="og:image" content="assets/hero-terrain.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="nav-shell">
+        <a class="brand" href="#top" aria-label="Neural Planetary Fields home">
+          <span class="brand-orbit" aria-hidden="true"></span>
+          <span>NePF</span>
+          <span class="brand-suffix">/ AERO</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <span></span><span></span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#citation">Citation</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top" class="hero">
+        <div class="hero-noise" aria-hidden="true"></div>
+        <div class="hero-shell">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-line"></span>
+              Submitted to IEEE Aerospace Conference
+            </p>
+
+            <!-- EDIT: Replace with the exact submitted-paper title. -->
+            <h1>
+              Neural Planetary Fields for
+              <span>uncertainty-aware surface reconstruction</span>
+            </h1>
+
+            <p class="hero-summary">
+              Recovering geometry, appearance, and confidence from wide-angle imagery captured during
+              planetary descent.
+            </p>
+
+            <!-- EDIT: Confirm the author list and links for the submitted paper. -->
+            <p class="authors" aria-label="Authors">
+              <a href="https://melonie.github.io/">Melonie de Almeida</a>
+              <span>·</span>
+              <a href="https://www.gla.ac.uk/schools/physics/staff/georgebrydon/">George Brydon</a>
+              <span>·</span>
+              <a href="https://divyampersaud.com/">Divya M. Persaud</a>
+              <span>·</span>
+              <a href="https://www.gla.ac.uk/schools/computing/staff/johnwilliamson/">John H. Williamson</a>
+              <span>·</span>
+              <a href="https://www.pmh47.net/">Paul Henderson</a>
+            </p>
+            <p class="affiliation">University of Glasgow</p>
+
+            <div class="hero-actions" aria-label="Project links">
+              <span class="button button-primary is-disabled" aria-disabled="true" title="Add the paper URL when available">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6M9 16h6" /></svg>
+                Paper
+                <small>soon</small>
+              </span>
+              <span class="button button-secondary is-disabled" aria-disabled="true" title="Add the repository URL when available">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M14 5l-4 14" /></svg>
+                Code
+                <small>soon</small>
+              </span>
+              <a class="text-link" href="#results">Explore the study</a>
+            </div>
+          </div>
+
+          <figure class="hero-visual">
+            <img
+              src="assets/hero-terrain.svg"
+              alt="Stylized descent camera rays intersecting a reconstructed planetary height field"
+              width="1200"
+              height="760"
+            />
+            <figcaption>
+              <span>Wide-angle descent sequence</span>
+              <span>Geometry · reflectance · uncertainty</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-ledger" aria-label="Project themes">
+          <div><span>01</span><strong>Descent imagery</strong><small>Fisheye-aware ray geometry</small></div>
+          <div><span>02</span><strong>Physical priors</strong><small>Height fields + Hapke reflectance</small></div>
+          <div><span>03</span><strong>Confidence</strong><small>Spatially resolved uncertainty</small></div>
+        </div>
+      </section>
+
+      <section class="signal-strip" aria-label="Project summary">
+        <div class="section-shell signal-grid">
+          <p class="signal-label">In one sentence</p>
+          <p>
+            A physics-aware neural field turns sparse, wide-angle descent views into continuous planetary
+            elevation maps while separating surface shape, reflectance, and predictive confidence.
+          </p>
+        </div>
+      </section>
+
+      <section id="overview" class="section section-overview reveal">
+        <div class="section-shell split-layout">
+          <div class="section-heading">
+            <p class="kicker">Overview</p>
+            <h2>A map from the moments before landing.</h2>
+          </div>
+
+          <div class="prose-column">
+            <p class="lead">
+              Wide-angle descent cameras can bridge the scale gap between orbital maps and the lander’s
+              immediate surroundings, but vertical trajectories, strong radial distortion, and limited
+              parallax make accurate 3D reconstruction difficult.
+            </p>
+            <p>
+              Our approach specializes neural reconstruction for planetary terrain. An explicit height-field
+              prior constrains the scene to a continuous surface, while physically informed reflectance models
+              how sunlight interacts with regolith. The current study extends this formulation toward learned
+              spatial reflectance and uncertainty-aware elevation estimates.
+            </p>
+            <aside class="editor-note">
+              <span>Paper update point</span>
+              Replace these two paragraphs with the final submitted abstract when it is cleared for release.
+            </aside>
+          </div>
+        </div>
+
+        <div class="section-shell contribution-grid">
+          <article class="contribution-card">
+            <div class="card-icon terrain-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="card-index">Geometry prior</p>
+            <h3>Continuous height fields</h3>
+            <p>
+              The representation maps horizontal coordinates directly to elevation, discouraging floaters and
+              other geometry that is implausible for solid terrain.
+            </p>
+          </article>
+          <article class="contribution-card">
+            <div class="card-icon sun-icon" aria-hidden="true"><i></i></div>
+            <p class="card-index">Photometric prior</p>
+            <h3>Learned Hapke reflectance</h3>
+            <p>
+              Surface appearance is modeled through physically meaningful scattering parameters rather than
+              relying only on unconstrained view-dependent colour.
+            </p>
+          </article>
+          <article class="contribution-card">
+            <div class="card-icon flow-icon" aria-hidden="true"><i></i><i></i></div>
+            <p class="card-index">Confidence estimate</p>
+            <h3>Uncertainty by construction</h3>
+            <p>
+              A probabilistic height formulation exposes where the reconstructed terrain is well supported by
+              the image sequence and where additional evidence is needed.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="method" class="section section-method">
+        <div class="section-shell reveal">
+          <div class="section-heading heading-row">
+            <div>
+              <p class="kicker kicker-light">Method</p>
+              <h2>From camera rays to a planetary field.</h2>
+            </div>
+            <p>
+              Posed fisheye images supervise a terrain representation that couples geometry, surface
+              reflectance, and uncertainty through differentiable rendering.
+            </p>
+          </div>
+
+          <div class="pipeline" aria-label="Method pipeline">
+            <article class="pipeline-step pipeline-input">
+              <div class="step-top"><span>Input</span><small>01</small></div>
+              <div class="fisheye-stack" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <h3>Descent sequence</h3>
+              <p>Calibrated, posed wide-angle images with valid-pixel masks.</p>
+            </article>
+
+            <div class="pipeline-connector" aria-hidden="true"><i></i></div>
+
+            <article class="pipeline-step pipeline-field">
+              <div class="step-top"><span>Representation</span><small>02</small></div>
+              <div class="field-surface" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <h3>Neural height field</h3>
+              <p>Coordinates map to elevation and a distribution over plausible terrain.</p>
+            </article>
+
+            <div class="pipeline-connector" aria-hidden="true"><i></i></div>
+
+            <article class="pipeline-step pipeline-light">
+              <div class="step-top"><span>Rendering</span><small>03</small></div>
+              <div class="light-geometry" aria-hidden="true"><i></i><i></i><i></i></div>
+              <h3>Hapke appearance</h3>
+              <p>Lighting geometry and learned material parameters predict image radiance.</p>
+            </article>
+
+            <div class="pipeline-connector" aria-hidden="true"><i></i></div>
+
+            <article class="pipeline-step pipeline-output">
+              <div class="step-top"><span>Output</span><small>04</small></div>
+              <div class="output-map" aria-hidden="true"><i></i></div>
+              <h3>DEM + confidence</h3>
+              <p>Dense elevation, uncertainty, and spatial reflectance maps.</p>
+            </article>
+          </div>
+
+          <div class="method-caption">
+            <span class="method-key"><i class="key-cyan"></i> Observations</span>
+            <span class="method-key"><i class="key-coral"></i> Learned field</span>
+            <span class="method-key"><i class="key-yellow"></i> Physical model</span>
+            <p>Replace this schematic with the final paper overview figure if preferred.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="section section-results">
+        <div class="section-shell reveal">
+          <div class="section-heading heading-row heading-row-dark">
+            <div>
+              <p class="kicker">Results</p>
+              <h2>One page for both worlds.</h2>
+            </div>
+            <p>
+              The layout is ready for final qualitative comparisons, numerical metrics, cross-sections, and
+              calibrated uncertainty plots.
+            </p>
+          </div>
+
+          <div class="result-tabs" role="tablist" aria-label="Planetary dataset">
+            <button id="tab-lunar" class="result-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="planet-results" data-planet="lunar">
+              <span class="planet-dot moon-dot" aria-hidden="true"></span>
+              Lunar terrain
+            </button>
+            <button id="tab-mars" class="result-tab" type="button" role="tab" aria-selected="false" aria-controls="planet-results" data-planet="mars">
+              <span class="planet-dot mars-dot" aria-hidden="true"></span>
+              Mars terrain
+            </button>
+          </div>
+
+          <div id="planet-results" class="result-stage" role="tabpanel" aria-labelledby="tab-lunar">
+            <figure class="result-figure">
+              <img
+                data-result-image
+                src="assets/results/lunar-placeholder.svg"
+                alt="Placeholder for lunar reconstruction results"
+                width="1400"
+                height="760"
+              />
+              <figcaption>
+                <strong data-result-title>Lunar qualitative comparison</strong>
+                <span data-result-caption>Replace with the final ground truth, baseline, prediction, and uncertainty panel.</span>
+              </figcaption>
+            </figure>
+
+            <div class="metrics-panel">
+              <div class="metrics-title">
+                <p data-metrics-dataset>Lunar dataset</p>
+                <span>Final evaluation</span>
+              </div>
+              <div class="metric-row metric-head" aria-hidden="true">
+                <span>Metric</span><span>Metashape</span><span>Nerfacto</span><span>Ours</span>
+              </div>
+              <div class="metric-row">
+                <span>AED <small>↓</small></span><span>—</span><span>—</span><span class="metric-ours">—</span>
+              </div>
+              <div class="metric-row">
+                <span>RED <small>↓</small></span><span>—</span><span>—</span><span class="metric-ours">—</span>
+              </div>
+              <div class="metric-row">
+                <span>Coverage <small>↑</small></span><span>—</span><span>—</span><span class="metric-ours">—</span>
+              </div>
+              <div class="metric-row">
+                <span>Calibration <small>↓</small></span><span>N/A</span><span>N/A</span><span class="metric-ours">—</span>
+              </div>
+              <p class="metrics-note">Placeholder values are intentionally blank to avoid publishing stale sweep results.</p>
+            </div>
+          </div>
+
+          <section class="ablation-block" aria-labelledby="ablation-title">
+            <div class="ablation-intro">
+              <p class="kicker">Optimization study</p>
+              <h3 id="ablation-title">What stabilizes joint geometry and appearance?</h3>
+              <p>
+                Use these cards for the current Lunar glow-grid sweep. Replace the empty result line with the
+                final metric or a small sparkline after the runs finish.
+              </p>
+            </div>
+            <div class="ablation-grid">
+              <article>
+                <span>RGB initialization</span>
+                <strong>10<sup>−3</sup> · 10<sup>−2</sup> · 10<sup>−1</sup></strong>
+                <p>Late RGB LR: 3 × 10<sup>−5</sup></p>
+                <div class="empty-result">Result pending</div>
+              </article>
+              <article>
+                <span>Hapke learning rate</span>
+                <strong>3 × 10<sup>−5</sup> · 3 × 10<sup>−4</sup></strong>
+                <p>Spatial reflectance grid</p>
+                <div class="empty-result">Result pending</div>
+              </article>
+              <article>
+                <span>Entropy weight</span>
+                <strong>3 × 10<sup>−5</sup></strong>
+                <p>Probabilistic height regularization</p>
+                <div class="empty-result">Result pending</div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="section section-media reveal" aria-labelledby="media-title">
+        <div class="section-shell">
+          <div class="section-heading heading-row heading-row-dark">
+            <div>
+              <p class="kicker">More evidence</p>
+              <h2 id="media-title">Figures ready to drop in.</h2>
+            </div>
+            <p>Keep, remove, or reorder these slots depending on the final paper narrative.</p>
+          </div>
+
+          <div class="media-grid">
+            <figure class="media-card media-card-wide">
+              <div class="figure-placeholder uncertainty-placeholder" role="img" aria-label="Placeholder for an uncertainty calibration plot">
+                <div class="plot-axis axis-y"></div><div class="plot-axis axis-x"></div>
+                <div class="plot-diagonal"></div><div class="plot-line"></div>
+                <span class="plot-label label-y">observed error</span><span class="plot-label label-x">predicted uncertainty</span>
+              </div>
+              <figcaption><strong>Uncertainty calibration</strong><span>Reliability, sparsification, or error-vs-standard-deviation plot.</span></figcaption>
+            </figure>
+            <figure class="media-card">
+              <div class="figure-placeholder cross-section-placeholder" role="img" aria-label="Placeholder for an elevation cross-section plot">
+                <i></i><i></i><i></i>
+              </div>
+              <figcaption><strong>Terrain cross-section</strong><span>Ground truth and predicted elevation profiles.</span></figcaption>
+            </figure>
+            <figure class="media-card">
+              <div class="figure-placeholder hapke-placeholder" role="img" aria-label="Placeholder for learned Hapke parameter maps">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <figcaption><strong>Hapke parameter maps</strong><span>Spatially varying learned reflectance quantities.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="citation" class="section section-citation reveal">
+        <div class="section-shell citation-layout">
+          <div class="section-heading">
+            <p class="kicker kicker-light">Citation</p>
+            <h2>Reference the work.</h2>
+            <p class="citation-note">
+              This is deliberately a placeholder. Replace it with the official IEEE citation after publication.
+            </p>
+          </div>
+
+          <div class="citation-card">
+            <div class="citation-toolbar">
+              <span>BibTeX · placeholder</span>
+              <button type="button" data-copy-citation>Copy</button>
+            </div>
+            <pre><code id="bibtex">@inproceedings{deAlmeida_nepf_aerospace,
+  title     = {Neural Planetary Fields for Uncertainty-Aware
+               Surface Reconstruction},
+  author    = {de Almeida, Melonie and others},
+  booktitle = {IEEE Aerospace Conference},
+  year      = {TBD}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-shell footer-grid">
+        <div>
+          <a class="brand brand-footer" href="#top"><span class="brand-orbit" aria-hidden="true"></span><span>NePF</span></a>
+          <p>Neural reconstruction for planetary surface science.</p>
+        </div>
+        <p>
+          Built as a lightweight, dependency-free project page. Replace the labeled placeholders as the paper,
+          code, and final results become public.
+        </p>
+        <p class="footer-meta">University of Glasgow<br />© <span data-year></span> the authors</p>
+      </div>
+    </footer>
+  </body>
+</html>
