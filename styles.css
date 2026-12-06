@@ -223,8 +223,21 @@ h2 {
   font-size: 0.95rem;
 }
 
+.overview-copy h3 {
+  margin: 0;
+  color: var(--navy-deep);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
 .overview-copy p {
   margin: 1rem 0 0;
+}
+
+.overview-copy .abstract-copy {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .overview-copy .lead {

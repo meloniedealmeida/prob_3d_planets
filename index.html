@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=9" />
+    <link rel="stylesheet" href="styles.css?v=10" />
   </head>
 
   <body>
@@ -77,16 +77,26 @@
 
           <div class="overview-grid">
             <div class="overview-copy">
-              <p class="lead">
-                Wide-angle descent cameras can bridge the scale gap between orbital maps and a lander’s
-                immediate surroundings, but limited parallax, near-planar terrain, and radial distortion make
-                reliable 3D reconstruction difficult.
-              </p>
-              <p>
-                The method uses fisheye descent images, valid-pixel masks, known camera parameters, and
-                illumination to reconstruct a digital elevation model. A probabilistic surface representation
-                also estimates uncertainty and produces plausible terrain samples instead of committing to only
-                one reconstruction.
+              <h3>Abstract</h3>
+              <p class="abstract-copy">
+                Planetary digital elevation models (DEMs) support precision landing, hazard assessment, surface
+                mobility, and scientific exploration. Descent imagery provides detailed terrain observations
+                complementary to orbital stereo mapping. Wide-angle cameras increase terrain coverage during
+                descent, but introduce strong lens distortion that, together with limited viewpoint diversity,
+                weak parallax, and illumination-dependent appearance, complicates reconstruction. Conventional
+                photogrammetric methods and existing machine learning (ML)-based approaches tailored to
+                planetary surface reconstruction from descent imagery typically estimate a single surface
+                without quantifying uncertainty. We introduce a variational Bayesian framework that jointly
+                reconstructs terrain elevation and albedo from descent imagery while estimating their
+                uncertainty. Evaluation on simulated lunar and Martian descent sequences compares reconstruction
+                accuracy against the conventional Multi-View Stereo (MVS) baseline Metashape and the ML-based
+                baselines Nerfacto and NePF, while assessing uncertainty quality. The proposed method retains
+                broadly comparable reconstruction accuracy while additionally providing spatially varying
+                elevation uncertainty estimates. Spatial coupling improves preservation of local terrain
+                morphology, and the proposed reconstruction achieves lower relative elevation errors than the two
+                ML-based baselines. The framework produces terrain maps that show both the reconstructed
+                topography and confidence in that reconstruction, supporting scientific analysis, interpretation
+                of archival data, and future mission planning.
               </p>
             </div>
 
