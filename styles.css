@@ -447,42 +447,6 @@ h2 {
   line-height: 1.55;
 }
 
-.data-steps {
-  margin: 2rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.6rem;
-}
-
-.data-steps div {
-  min-height: 6.7rem;
-  padding: 0.85rem;
-  display: flex;
-  flex-direction: column;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid #d5dfec;
-  border-radius: 0.65rem;
-}
-
-.data-steps span {
-  color: var(--magenta);
-  font-size: 0.65rem;
-  font-weight: 800;
-}
-
-.data-steps strong {
-  margin-top: auto;
-  color: var(--navy);
-  font-size: 0.83rem;
-}
-
-.data-steps small {
-  margin-top: 0.12rem;
-  color: var(--muted);
-  font-size: 0.67rem;
-  line-height: 1.4;
-}
-
 .data-datasets {
   max-width: 1000px;
   margin: 2rem auto 0;
@@ -690,10 +654,6 @@ footer {
     margin-left: 0;
   }
 
-  .data-steps {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .data-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -706,13 +666,8 @@ footer {
     font-size: 0.92rem;
   }
 
-  .data-grid,
-  .data-steps {
+  .data-grid {
     grid-template-columns: 1fr;
-  }
-
-  .data-steps div {
-    min-height: 5.7rem;
   }
 
   .data-explainer {
