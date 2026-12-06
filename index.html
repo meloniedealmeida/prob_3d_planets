@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=10" />
+    <link rel="stylesheet" href="styles.css?v=11" />
   </head>
 
   <body>
@@ -76,6 +76,22 @@
           </div>
 
           <div class="overview-grid">
+            <figure class="deck-figure overview-figure">
+              <a class="figure-zoom" href="assets/slides/method-overview.png" target="_blank" rel="noopener" aria-label="Open the full-size method overview">
+                <img
+                  src="assets/slides/method-overview.png"
+                  alt="Method overview showing fisheye descent images and known inputs mapped to a reconstructed DEM, uncertainty map, and plausible terrain samples"
+                  width="1672"
+                  height="941"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <strong>Method at a glance.</strong>
+                Select the figure to view it full size.
+              </figcaption>
+            </figure>
+
             <div class="overview-copy">
               <h3>Abstract</h3>
               <p class="abstract-copy">
@@ -99,22 +115,6 @@
                 of archival data, and future mission planning.
               </p>
             </div>
-
-            <figure class="deck-figure overview-figure">
-              <a class="figure-zoom" href="assets/slides/method-overview.png" target="_blank" rel="noopener" aria-label="Open the full-size method overview">
-                <img
-                  src="assets/slides/method-overview.png"
-                  alt="Method overview showing fisheye descent images and known inputs mapped to a reconstructed DEM, uncertainty map, and plausible terrain samples"
-                  width="1672"
-                  height="941"
-                  decoding="async"
-                />
-              </a>
-              <figcaption>
-                <strong>Method at a glance.</strong>
-                Select the figure to view it full size.
-              </figcaption>
-            </figure>
           </div>
         </div>
       </section>
@@ -186,6 +186,10 @@
           </p>
 
           <figure class="result-card result-card-wide">
+            <div class="result-heading">
+              <p class="card-label">Posterior study · Lunar</p>
+              <h3>Four ways to represent plausible terrain.</h3>
+            </div>
             <div class="result-image-shell">
               <a class="figure-zoom" href="assets/slides/lunar-posterior-variants.png" target="_blank" rel="noopener" aria-label="Open the full-size Lunar posterior comparison">
                 <img
@@ -199,10 +203,6 @@
               </a>
             </div>
             <figcaption>
-              <div>
-                <p class="card-label">Posterior study · Lunar</p>
-                <h3>Four ways to represent plausible terrain.</h3>
-              </div>
               <p>
                 The spatially coupled height spline flow reports the lowest AED among the probabilistic
                 variants: <strong>158.18 m</strong>, with a mean predicted standard deviation of
@@ -213,6 +213,10 @@
 
           <div class="results-grid">
             <figure class="result-card">
+              <div class="result-heading">
+                <p class="card-label lunar-label">Lunar terrain</p>
+                <h3>Baseline comparison</h3>
+              </div>
               <div class="result-image-shell">
                 <a class="figure-zoom" href="assets/slides/lunar-results.png" target="_blank" rel="noopener" aria-label="Open the full-size Lunar baseline comparison">
                   <img
@@ -226,10 +230,6 @@
                 </a>
               </div>
               <figcaption>
-                <div>
-                  <p class="card-label lunar-label">Lunar terrain</p>
-                  <h3>Baseline comparison</h3>
-                </div>
                 <p>
                   The proposed posterior median reports <strong>158.18 m AED</strong> and
                   <strong>98.53% relative coverage</strong> within the 10% threshold.
@@ -238,6 +238,10 @@
             </figure>
 
             <figure class="result-card">
+              <div class="result-heading">
+                <p class="card-label mars-label">Mars terrain</p>
+                <h3>Baseline comparison</h3>
+              </div>
               <div class="result-image-shell">
                 <a class="figure-zoom" href="assets/slides/mars-results.png" target="_blank" rel="noopener" aria-label="Open the full-size Mars baseline comparison">
                   <img
@@ -251,10 +255,6 @@
                 </a>
               </div>
               <figcaption>
-                <div>
-                  <p class="card-label mars-label">Mars terrain</p>
-                  <h3>Baseline comparison</h3>
-                </div>
                 <p>
                   The proposed posterior median reports <strong>431.03 m AED</strong> with
                   <strong>100% relative coverage</strong> within the 10% threshold.
