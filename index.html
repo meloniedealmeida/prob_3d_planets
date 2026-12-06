@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
   </head>
 
   <body>
@@ -256,113 +256,181 @@
           </div>
 
           <p class="section-intro">
-            Source elevation models provide the ground-truth heightmaps. Simulated wide-angle descents then
-            generate the imagery used for reconstruction.
+            We evaluate reconstruction accuracy against existing high-resolution DEMs of the Moon and Mars.
+            These reference surfaces provide known ground-truth heightmaps from which the descent imagery is
+            simulated.
           </p>
 
+          <aside class="data-explainer" aria-label="Why existing digital elevation models are used">
+            <strong>Why use existing DEMs?</strong>
+            <p>
+              A known reference surface lets us measure reconstruction error and compare the proposed method
+              fairly with the baselines. The images are simulated from the same terrain, so every reconstruction
+              can be evaluated directly against its source heightmap.
+            </p>
+          </aside>
+
           <div class="data-steps" aria-label="Dataset preparation">
-            <div><span>01</span><strong>Source DEM</strong><small>Ground-truth planetary terrain</small></div>
-            <div><span>02</span><strong>Descent sequence</strong><small>Simulated fisheye observations</small></div>
-            <div><span>03</span><strong>Valid-pixel masks</strong><small>Observed image support</small></div>
-            <div><span>04</span><strong>Known geometry</strong><small>Camera and illumination parameters</small></div>
+            <div><span>01</span><strong>Existing DEM</strong><small>High-resolution lunar or Martian terrain</small></div>
+            <div><span>02</span><strong>Ground truth</strong><small>Reference heightmap for measuring accuracy</small></div>
+            <div><span>03</span><strong>Simulated images</strong><small>Wide-angle observations along a descent path</small></div>
+            <div><span>04</span><strong>Validation</strong><small>Direct comparison with all reconstruction baselines</small></div>
           </div>
 
-          <div class="data-grid">
-            <article class="data-card">
-              <img
-                src="assets/slides/lunar-data.png"
-                alt="Lunar study terrain showing a target crater approximately seven kilometres in diameter"
-                width="1448"
-                height="1086"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="card-copy">
-                <p class="card-label lunar-label">Lunar scene</p>
-                <h3>GLD100 target crater</h3>
-                <p>A roughly 7 km crater and its surrounding terrain, extracted from the GLD100 lunar DEM.</p>
+          <div class="data-datasets">
+            <section class="data-dataset" aria-labelledby="lunar-data-title">
+              <div class="data-dataset-heading">
+                <p class="card-label lunar-label">Dataset 01</p>
+                <h3 id="lunar-data-title">Lunar data</h3>
+                <p>
+                  The lunar reference is taken from the orbiter-derived GLD100 DEM. Images are rendered along an
+                  orthogonal descent toward the selected crater.
+                </p>
               </div>
-            </article>
 
-            <article class="data-card data-card-visual">
-              <img
-                src="assets/slides/lunar-target-heightmap.png"
-                alt="Lunar terrain heightmap with a green cross marking the selected descent target"
-                width="256"
-                height="256"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="card-copy">
-                <p class="card-label lunar-label">Lunar heightmap</p>
-                <h3>Marked descent target</h3>
-                <p>The green cross identifies the target location used for the simulated lunar descent.</p>
-              </div>
-            </article>
+              <div class="data-grid">
+                <article class="data-card data-card-planet">
+                  <img
+                    src="assets/slides/moon-planet.webp"
+                    alt="Full-disc image of the Moon from the data slide"
+                    width="900"
+                    height="675"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="card-copy">
+                    <p class="card-label lunar-label">Planetary context</p>
+                    <h3>Moon</h3>
+                    <p>The lunar study uses an existing global elevation product derived from orbital mapping.</p>
+                  </div>
+                </article>
 
-            <article class="data-card data-card-visual">
-              <img
-                src="assets/slides/lunar-descent.gif"
-                alt="Animated simulated descent toward the lunar study terrain"
-                width="512"
-                height="512"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="card-copy">
-                <p class="card-label lunar-label">Lunar sequence</p>
-                <h3>Simulated descent</h3>
-                <p>An animated view of the camera trajectory approaching the lunar reconstruction region.</p>
-              </div>
-            </article>
+                <article class="data-card">
+                  <img
+                    src="assets/slides/lunar-data.png"
+                    alt="Lunar study terrain showing a target crater approximately seven kilometres in diameter"
+                    width="1448"
+                    height="1086"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="card-copy">
+                    <p class="card-label lunar-label">Existing DEM</p>
+                    <h3>GLD100 target crater</h3>
+                    <p>A roughly 7 km crater and its surrounding terrain supply the lunar ground truth.</p>
+                  </div>
+                </article>
 
-            <article class="data-card">
-              <img
-                src="assets/slides/mars-data.png"
-                alt="Gale Crater on Mars with the Curiosity landing site and Mount Sharp marked"
-                width="980"
-                height="726"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="card-copy">
-                <p class="card-label mars-label">Mars scene</p>
-                <h3>Gale Crater</h3>
-                <p>The regional study area includes Mount Sharp and the Curiosity landing-site context.</p>
-              </div>
-            </article>
+                <article class="data-card data-card-visual">
+                  <img
+                    src="assets/slides/lunar-target-heightmap.png"
+                    alt="Lunar terrain heightmap with a green cross marking the selected descent target"
+                    width="256"
+                    height="256"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="card-copy">
+                    <p class="card-label lunar-label">Reference heightmap</p>
+                    <h3>Marked descent target</h3>
+                    <p>The green cross marks the target used for the orthogonal simulated descent.</p>
+                  </div>
+                </article>
 
-            <article class="data-card data-card-visual">
-              <img
-                src="assets/slides/mars-target-heightmap.png"
-                alt="Mars terrain heightmap with a green cross marking the selected descent target"
-                width="256"
-                height="256"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="card-copy">
-                <p class="card-label mars-label">Mars heightmap</p>
-                <h3>Marked descent target</h3>
-                <p>The green cross identifies the target location used for the simulated Mars descent.</p>
+                <article class="data-card data-card-visual">
+                  <img
+                    src="assets/slides/lunar-descent.gif"
+                    alt="Animated orthogonal descent toward the lunar study terrain"
+                    width="512"
+                    height="512"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="card-copy">
+                    <p class="card-label lunar-label">Simulated images</p>
+                    <h3>Orthogonal descent</h3>
+                    <p>The wide-angle camera descends perpendicular to the lunar reference surface.</p>
+                  </div>
+                </article>
               </div>
-            </article>
+            </section>
 
-            <article class="data-card data-card-visual">
-              <img
-                src="assets/slides/mars-descent.gif"
-                alt="Animated simulated descent toward the Mars study terrain"
-                width="512"
-                height="512"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="card-copy">
-                <p class="card-label mars-label">Mars sequence</p>
-                <h3>Simulated descent</h3>
-                <p>An animated view of the camera trajectory approaching the Martian reconstruction region.</p>
+            <section class="data-dataset" aria-labelledby="mars-data-title">
+              <div class="data-dataset-heading">
+                <p class="card-label mars-label">Dataset 02</p>
+                <h3 id="mars-data-title">Mars data</h3>
+                <p>
+                  The Martian reference covers Gale Crater and the Curiosity landing region. Its simulated camera
+                  follows a slightly angled descent; the edge of the available DEM is visible in the sequence.
+                </p>
               </div>
-            </article>
+
+              <div class="data-grid">
+                <article class="data-card data-card-planet">
+                  <img
+                    src="assets/slides/mars-planet.webp"
+                    alt="Full-disc image of Mars from the data slide"
+                    width="900"
+                    height="675"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="card-copy">
+                    <p class="card-label mars-label">Planetary context</p>
+                    <h3>Mars</h3>
+                    <p>The Martian study uses an existing elevation model covering Gale Crater.</p>
+                  </div>
+                </article>
+
+                <article class="data-card">
+                  <img
+                    src="assets/slides/mars-data.png"
+                    alt="Gale Crater on Mars with the Curiosity landing site and Mount Sharp marked"
+                    width="980"
+                    height="726"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="card-copy">
+                    <p class="card-label mars-label">Existing DEM</p>
+                    <h3>Gale Crater</h3>
+                    <p>Mount Sharp and the Curiosity landing-site region provide the Martian ground truth.</p>
+                  </div>
+                </article>
+
+                <article class="data-card data-card-visual">
+                  <img
+                    src="assets/slides/mars-target-heightmap.png"
+                    alt="Mars terrain heightmap with a green cross marking the selected descent target"
+                    width="256"
+                    height="256"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="card-copy">
+                    <p class="card-label mars-label">Reference heightmap</p>
+                    <h3>Marked descent target</h3>
+                    <p>The green cross marks the target used for the angled simulated descent.</p>
+                  </div>
+                </article>
+
+                <article class="data-card data-card-visual">
+                  <img
+                    src="assets/slides/mars-descent.gif"
+                    alt="Animated slightly angled descent toward the Martian study terrain"
+                    width="512"
+                    height="512"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="card-copy">
+                    <p class="card-label mars-label">Simulated images</p>
+                    <h3>Angled descent</h3>
+                    <p>The trajectory is slightly oblique, with the available DEM boundary visible in view.</p>
+                  </div>
+                </article>
+              </div>
+            </section>
           </div>
         </div>
       </section>

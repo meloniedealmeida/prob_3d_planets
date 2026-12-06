@@ -419,6 +419,30 @@ h2 {
   background: var(--ice);
 }
 
+.data-explainer {
+  max-width: 760px;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.35rem 0.85rem;
+  border-left: 3px solid var(--magenta);
+  border-radius: 0 0.55rem 0.55rem 0;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.data-explainer strong {
+  color: var(--navy);
+  font-size: 0.8rem;
+}
+
+.data-explainer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
 .data-steps {
   margin: 2rem 0 0;
   display: grid;
@@ -455,11 +479,39 @@ h2 {
   line-height: 1.4;
 }
 
-.data-grid {
+.data-datasets {
   max-width: 1000px;
-  margin: 1.5rem auto 0;
+  margin: 2rem auto 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.data-dataset + .data-dataset {
+  padding-top: 1.35rem;
+  border-top: 1px solid #d5dfec;
+}
+
+.data-dataset-heading .card-label {
+  margin: 0 0 0.3rem;
+}
+
+.data-dataset-heading h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.data-dataset-heading > p:last-child {
+  max-width: 760px;
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.data-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -467,6 +519,10 @@ h2 {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--white);
+}
+
+.data-card-planet img {
+  object-fit: contain;
 }
 
 .data-card-visual img {
@@ -649,6 +705,10 @@ footer {
 
   .data-steps div {
     min-height: 5.7rem;
+  }
+
+  .data-explainer {
+    grid-template-columns: 1fr;
   }
 
   .deck-figure figcaption,
