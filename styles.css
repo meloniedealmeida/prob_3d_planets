@@ -340,10 +340,14 @@ h2 {
   color: var(--navy);
 }
 
+.posterior-family-panel {
+  grid-column: 1 / -1;
+}
+
 .posterior-family-grid {
   padding: 0.45rem;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.45rem;
   background: #fbfcfe;
 }
@@ -676,6 +680,10 @@ footer {
 
   .framework-grid {
     grid-template-columns: 1fr;
+  }
+
+  .posterior-family-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .section-intro {

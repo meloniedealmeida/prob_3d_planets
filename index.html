@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
   </head>
 
   <body>
@@ -122,9 +122,9 @@
               <p class="card-label">Problem formulation and inference</p>
               <h3 id="framework-title">From descent images to an uncertainty-aware terrain model</h3>
               <p>
-                The forward renderer predicts descent images from a surface; the inverse problem recovers a
-                distribution over surfaces. Variational inference makes that posterior tractable through four
-                progressively more expressive parameterizations.
+                The forward problem maps a terrain model into rendered pixels. The inverse problem uses observed
+                descent images to recover a distribution over surfaces, guided by photometric reconstruction and
+                KL/prior losses. Four posterior families provide progressively more expressive uncertainty models.
               </p>
             </figcaption>
 
@@ -134,52 +134,31 @@
                   <span aria-hidden="true">01</span>
                   <h4>Forward problem</h4>
                 </div>
-                <a class="figure-zoom" href="assets/slides/overview-forward.webp" target="_blank" rel="noopener" aria-label="Open the forward-problem diagram full size">
+                <a class="figure-zoom" href="assets/slides/overview-forward-pixel-rendering.webp" target="_blank" rel="noopener" aria-label="Open the forward pixel-rendering diagram full size">
                   <img
-                    src="assets/slides/overview-forward.webp"
-                    alt="Forward model mapping a height and colour surface through a differentiable Hapke renderer to predicted descent images"
-                    width="1112"
-                    height="508"
+                    src="assets/slides/overview-forward-pixel-rendering.webp"
+                    alt="Forward rendering process converting a warped height grid through bilinear interpolation into volume density sampled along a camera ray"
+                    width="1600"
+                    height="900"
                     loading="lazy"
                     decoding="async"
                   />
                 </a>
                 <p>
-                  Given surface <strong>Z = (H, C)</strong>, known camera poses, and illumination, the renderer
-                  defines the image likelihood <strong>p(D | Z)</strong>.
+                  Height and colour are interpolated from the surface grid, converted to volume density, and
+                  integrated along each camera ray. This ray-marching process produces the rendered pixel value.
                 </p>
               </article>
 
               <article class="framework-panel">
                 <div class="framework-panel-heading">
                   <span aria-hidden="true">02</span>
-                  <h4>Inverse problem</h4>
+                  <h4>Inverse problem and loss terms</h4>
                 </div>
-                <a class="figure-zoom" href="assets/slides/overview-inverse.webp" target="_blank" rel="noopener" aria-label="Open the inverse-problem diagram full size">
-                  <img
-                    src="assets/slides/overview-inverse.webp"
-                    alt="Bayesian inverse problem combining a surface prior and image likelihood to obtain the posterior over terrain"
-                    width="1136"
-                    height="356"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-                <p>
-                  Given observations <strong>D</strong>, infer the joint height–colour posterior
-                  <strong>p(Z | D) ∝ p(D | Z)p(Z)</strong> rather than a single terrain estimate.
-                </p>
-              </article>
-
-              <article class="framework-panel">
-                <div class="framework-panel-heading">
-                  <span aria-hidden="true">03</span>
-                  <h4>Variational inference</h4>
-                </div>
-                <a class="figure-zoom" href="assets/slides/overview-variational-inference.webp" target="_blank" rel="noopener" aria-label="Open the variational-inference diagram full size">
+                <a class="figure-zoom" href="assets/slides/overview-variational-inference.webp" target="_blank" rel="noopener" aria-label="Open the inverse-problem and loss diagram full size">
                   <img
                     src="assets/slides/overview-variational-inference.webp"
-                    alt="Variational inference formulation with the generative model, KL objective, photometric likelihood, and prior constraint"
+                    alt="Observed descent images, the terrain renderer, posterior approximation, and the two inverse-problem loss terms"
                     width="1600"
                     height="640"
                     loading="lazy"
@@ -187,14 +166,15 @@
                   />
                 </a>
                 <p>
-                  Fit <strong>q<sub>θ</sub>(Z)</strong> by minimizing its KL divergence from the true posterior,
-                  balancing image reconstruction with the prior constraint.
+                  Observed fisheye images constrain the inferred height–colour posterior through two main terms:
+                  <strong>photometric reconstruction</strong>, comparing rendered and observed valid pixels, and
+                  the <strong>KL/prior constraint</strong>, regularizing the posterior over surfaces.
                 </p>
               </article>
 
               <article class="framework-panel posterior-family-panel">
                 <div class="framework-panel-heading">
-                  <span aria-hidden="true">04</span>
+                  <span aria-hidden="true">03</span>
                   <h4>Four variational posteriors</h4>
                 </div>
                 <div class="posterior-family-grid">
