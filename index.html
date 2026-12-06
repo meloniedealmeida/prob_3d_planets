@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
   </head>
 
   <body>
@@ -262,6 +262,65 @@
               </figcaption>
             </figure>
           </div>
+
+          <div class="results-subsection-heading">
+            <h3>Cross-section results</h3>
+            <p>
+              Elevation profiles compare the reconstructed terrain along two marked transects with the ground
+              truth and baseline methods. Shaded bands show the proposed method’s 95% empirical predictive
+              interval.
+            </p>
+          </div>
+
+          <figure class="result-card result-card-wide cross-section-card">
+            <div class="result-heading">
+              <p class="card-label lunar-label">Lunar terrain · A–A′ and B–B′</p>
+              <h3>Lunar elevation profiles</h3>
+            </div>
+            <div class="result-image-shell">
+              <a class="figure-zoom" href="assets/slides/lunar-cross-sections.png" target="_blank" rel="noopener" aria-label="Open the full-size Lunar cross-section comparison">
+                <img
+                  src="assets/slides/lunar-cross-sections.png"
+                  alt="Lunar elevation map with two cross-section locations and profile comparisons between ground truth, Metashape, Nerfacto, NePF, and the proposed method"
+                  width="2400"
+                  height="840"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </div>
+            <figcaption>
+              <p>
+                The proposed posterior median follows the local crater and ridge morphology along both
+                transects while its predictive interval communicates spatially varying elevation uncertainty.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure class="result-card result-card-wide cross-section-card">
+            <div class="result-heading">
+              <p class="card-label mars-label">Mars terrain · A–A′ and B–B′</p>
+              <h3>Martian elevation profiles</h3>
+            </div>
+            <div class="result-image-shell">
+              <a class="figure-zoom" href="assets/slides/mars-cross-sections.png" target="_blank" rel="noopener" aria-label="Open the full-size Mars cross-section comparison">
+                <img
+                  src="assets/slides/mars-cross-sections.png"
+                  alt="Mars elevation map with horizontal and vertical cross-section locations and profile comparisons between ground truth, Metashape, Nerfacto, NePF, and the proposed method"
+                  width="2400"
+                  height="840"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            </div>
+            <figcaption>
+              <p>
+                The two profiles show where each baseline diverges from the reference terrain and where the
+                proposed posterior median preserves the dominant topographic structure.
+              </p>
+            </figcaption>
+          </figure>
         </div>
       </section>
     </main>
