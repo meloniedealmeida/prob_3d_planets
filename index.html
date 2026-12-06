@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="styles.css?v=18" />
   </head>
 
   <body>
@@ -187,7 +187,13 @@
                       loading="lazy"
                       decoding="async"
                     />
-                    <span>1 · Mean-field Gaussian</span>
+                    <span>
+                      <strong>1 · Mean-field Gaussian</strong>
+                      <small>
+                        Each height and colour value is independent, with its mean and variance learned from the
+                        descent images.
+                      </small>
+                    </span>
                   </a>
                   <a href="assets/slides/posterior-mean-field-spline.webp" target="_blank" rel="noopener">
                     <img
@@ -198,7 +204,13 @@
                       loading="lazy"
                       decoding="async"
                     />
-                    <span>2 · Mean-field spline flows</span>
+                    <span>
+                      <strong>2 · Mean-field spline flows</strong>
+                      <small>
+                        A multimodal density can represent several plausible heights—for example, either a
+                        mountain or a crater producing similar image evidence.
+                      </small>
+                    </span>
                   </a>
                   <a href="assets/slides/posterior-height-conditioned-colour.webp" target="_blank" rel="noopener">
                     <img
@@ -209,7 +221,13 @@
                       loading="lazy"
                       decoding="async"
                     />
-                    <span>3 · Height-conditioned colour</span>
+                    <span>
+                      <strong>3 · Height-conditioned colour</strong>
+                      <small>
+                        Conditional spline flows capture the correlation between height and colour by sampling
+                        colour after, and conditioned on, the sampled height.
+                      </small>
+                    </span>
                   </a>
                   <a href="assets/slides/posterior-spatially-coupled-height.webp" target="_blank" rel="noopener">
                     <img
@@ -220,7 +238,13 @@
                       loading="lazy"
                       decoding="async"
                     />
-                    <span>4 · Spatially coupled height</span>
+                    <span>
+                      <strong>4 · Spatially coupled height</strong>
+                      <small>
+                        Coupling layers make each sampled height depend on neighbouring heights, producing
+                        spatially coherent terrain rather than independent grid points.
+                      </small>
+                    </span>
                   </a>
                 </div>
               </article>
