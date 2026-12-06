@@ -57,7 +57,7 @@ a {
 }
 
 .publication-header {
-  padding: 3.5rem 0 2.75rem;
+  padding: 3.5rem 0 1rem;
   text-align: center;
   background:
     radial-gradient(circle at 8% 20%, rgba(84, 16, 111, 0.055), transparent 16rem),
@@ -140,9 +140,15 @@ h1 {
   transition: background 150ms ease, transform 150ms ease;
 }
 
-.publication-link:hover {
+.publication-link:not(.publication-link-disabled):hover {
   background: var(--purple);
   transform: translateY(-1px);
+}
+
+.publication-link-disabled {
+  color: #8b96a7;
+  background: #e5eaf1;
+  cursor: default;
 }
 
 .publication-link svg {
@@ -156,7 +162,7 @@ h1 {
 
 .section-tabs {
   width: fit-content;
-  margin: 1.25rem auto 0;
+  margin: 0.75rem auto 0;
   padding: 0.22rem;
   display: flex;
   gap: 0.15rem;
@@ -186,7 +192,7 @@ h1 {
 .spectrum-rule {
   width: 9rem;
   height: 2px;
-  margin: 1.8rem auto 0;
+  margin: 0.9rem auto 0;
   background: linear-gradient(90deg, var(--purple), var(--magenta), var(--coral), var(--gold));
   border-radius: 999px;
 }
@@ -194,6 +200,10 @@ h1 {
 .section {
   padding: 4.25rem 0;
   scroll-margin-top: 1rem;
+}
+
+.overview {
+  padding-top: 2rem;
 }
 
 .section-heading {
@@ -636,7 +646,7 @@ footer {
 
 @media (max-width: 720px) {
   .publication-header {
-    padding: 3rem 0 2.5rem;
+    padding: 3rem 0 1rem;
   }
 
   h1 {
