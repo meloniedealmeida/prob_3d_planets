@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <link rel="stylesheet" href="styles.css?v=14" />
   </head>
 
   <body>
@@ -116,6 +116,136 @@
               </p>
             </div>
           </div>
+
+          <figure class="overview-framework" aria-labelledby="framework-title">
+            <figcaption class="framework-caption">
+              <p class="card-label">Problem formulation and inference</p>
+              <h3 id="framework-title">From descent images to an uncertainty-aware terrain model</h3>
+              <p>
+                The forward renderer predicts descent images from a surface; the inverse problem recovers a
+                distribution over surfaces. Variational inference makes that posterior tractable through four
+                progressively more expressive parameterizations.
+              </p>
+            </figcaption>
+
+            <div class="framework-grid">
+              <article class="framework-panel">
+                <div class="framework-panel-heading">
+                  <span aria-hidden="true">01</span>
+                  <h4>Forward problem</h4>
+                </div>
+                <a class="figure-zoom" href="assets/slides/overview-forward.webp" target="_blank" rel="noopener" aria-label="Open the forward-problem diagram full size">
+                  <img
+                    src="assets/slides/overview-forward.webp"
+                    alt="Forward model mapping a height and colour surface through a differentiable Hapke renderer to predicted descent images"
+                    width="1112"
+                    height="508"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <p>
+                  Given surface <strong>Z = (H, C)</strong>, known camera poses, and illumination, the renderer
+                  defines the image likelihood <strong>p(D | Z)</strong>.
+                </p>
+              </article>
+
+              <article class="framework-panel">
+                <div class="framework-panel-heading">
+                  <span aria-hidden="true">02</span>
+                  <h4>Inverse problem</h4>
+                </div>
+                <a class="figure-zoom" href="assets/slides/overview-inverse.webp" target="_blank" rel="noopener" aria-label="Open the inverse-problem diagram full size">
+                  <img
+                    src="assets/slides/overview-inverse.webp"
+                    alt="Bayesian inverse problem combining a surface prior and image likelihood to obtain the posterior over terrain"
+                    width="1136"
+                    height="356"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <p>
+                  Given observations <strong>D</strong>, infer the joint height–colour posterior
+                  <strong>p(Z | D) ∝ p(D | Z)p(Z)</strong> rather than a single terrain estimate.
+                </p>
+              </article>
+
+              <article class="framework-panel">
+                <div class="framework-panel-heading">
+                  <span aria-hidden="true">03</span>
+                  <h4>Variational inference</h4>
+                </div>
+                <a class="figure-zoom" href="assets/slides/overview-variational-inference.webp" target="_blank" rel="noopener" aria-label="Open the variational-inference diagram full size">
+                  <img
+                    src="assets/slides/overview-variational-inference.webp"
+                    alt="Variational inference formulation with the generative model, KL objective, photometric likelihood, and prior constraint"
+                    width="1600"
+                    height="640"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <p>
+                  Fit <strong>q<sub>θ</sub>(Z)</strong> by minimizing its KL divergence from the true posterior,
+                  balancing image reconstruction with the prior constraint.
+                </p>
+              </article>
+
+              <article class="framework-panel posterior-family-panel">
+                <div class="framework-panel-heading">
+                  <span aria-hidden="true">04</span>
+                  <h4>Four variational posteriors</h4>
+                </div>
+                <div class="posterior-family-grid">
+                  <a href="assets/slides/posterior-mean-field-gaussian.webp" target="_blank" rel="noopener">
+                    <img
+                      src="assets/slides/posterior-mean-field-gaussian.webp"
+                      alt="Mean-field Gaussian posterior for independent height and colour at each point"
+                      width="1400"
+                      height="564"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>1 · Mean-field Gaussian</span>
+                  </a>
+                  <a href="assets/slides/posterior-mean-field-spline.webp" target="_blank" rel="noopener">
+                    <img
+                      src="assets/slides/posterior-mean-field-spline.webp"
+                      alt="Mean-field spline-flow posterior capturing multimodal height distributions"
+                      width="1400"
+                      height="564"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>2 · Mean-field spline flows</span>
+                  </a>
+                  <a href="assets/slides/posterior-height-conditioned-colour.webp" target="_blank" rel="noopener">
+                    <img
+                      src="assets/slides/posterior-height-conditioned-colour.webp"
+                      alt="Spline-flow posterior with colour conditioned on terrain height"
+                      width="1400"
+                      height="564"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>3 · Height-conditioned colour</span>
+                  </a>
+                  <a href="assets/slides/posterior-spatially-coupled-height.webp" target="_blank" rel="noopener">
+                    <img
+                      src="assets/slides/posterior-spatially-coupled-height.webp"
+                      alt="Spline-flow posterior with spatially coupled terrain height and height-conditioned colour"
+                      width="1400"
+                      height="788"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>4 · Spatially coupled height</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </figure>
         </div>
       </section>
 
@@ -275,11 +405,17 @@
             </figcaption>
           </figure>
 
-          <div class="results-grid">
+          <section class="dataset-results" aria-labelledby="lunar-results-title">
+            <div class="dataset-results-heading">
+              <p class="card-label lunar-label">Dataset 01</p>
+              <h3 id="lunar-results-title">Lunar results</h3>
+              <p>Heightmap accuracy and elevation profiles for the same lunar reconstruction.</p>
+            </div>
+
             <figure class="result-card">
               <div class="result-heading">
                 <p class="card-label lunar-label">Lunar terrain</p>
-                <h3>Baseline comparison</h3>
+                <h3>Heightmap comparison</h3>
               </div>
               <div class="result-image-shell">
                 <a class="figure-zoom" href="assets/slides/lunar-results.png" target="_blank" rel="noopener" aria-label="Open the full-size Lunar baseline comparison">
@@ -303,8 +439,41 @@
 
             <figure class="result-card">
               <div class="result-heading">
+                <p class="card-label lunar-label">Transects A–A′ and B–B′</p>
+                <h3>Elevation profiles</h3>
+              </div>
+              <div class="result-image-shell">
+                <a class="figure-zoom" href="assets/slides/lunar-cross-sections.png" target="_blank" rel="noopener" aria-label="Open the full-size Lunar cross-section comparison">
+                  <img
+                    src="assets/slides/lunar-cross-sections.png"
+                    alt="Lunar elevation map with two cross-section locations and profile comparisons between ground truth, Metashape, Nerfacto, NePF, and the proposed method"
+                    width="2400"
+                    height="840"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </div>
+              <figcaption>
+                <p>
+                  The proposed posterior median follows the local crater and ridge morphology along both
+                  transects while its predictive interval communicates spatially varying elevation uncertainty.
+                </p>
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="dataset-results" aria-labelledby="mars-results-title">
+            <div class="dataset-results-heading">
+              <p class="card-label mars-label">Dataset 02</p>
+              <h3 id="mars-results-title">Mars results</h3>
+              <p>Heightmap accuracy and elevation profiles for the same Martian reconstruction.</p>
+            </div>
+
+            <figure class="result-card">
+              <div class="result-heading">
                 <p class="card-label mars-label">Mars terrain</p>
-                <h3>Baseline comparison</h3>
+                <h3>Heightmap comparison</h3>
               </div>
               <div class="result-image-shell">
                 <a class="figure-zoom" href="assets/slides/mars-results.png" target="_blank" rel="noopener" aria-label="Open the full-size Mars baseline comparison">
@@ -325,66 +494,32 @@
                 </p>
               </figcaption>
             </figure>
-          </div>
 
-          <div class="results-subsection-heading">
-            <h3>Cross-section results</h3>
-            <p>
-              Elevation profiles compare the reconstructed terrain along two marked transects with the ground
-              truth and baseline methods. Shaded bands show the proposed method’s 95% empirical predictive
-              interval.
-            </p>
-          </div>
-
-          <figure class="result-card result-card-wide cross-section-card">
-            <div class="result-heading">
-              <p class="card-label lunar-label">Lunar terrain · A–A′ and B–B′</p>
-              <h3>Lunar elevation profiles</h3>
-            </div>
-            <div class="result-image-shell">
-              <a class="figure-zoom" href="assets/slides/lunar-cross-sections.png" target="_blank" rel="noopener" aria-label="Open the full-size Lunar cross-section comparison">
-                <img
-                  src="assets/slides/lunar-cross-sections.png"
-                  alt="Lunar elevation map with two cross-section locations and profile comparisons between ground truth, Metashape, Nerfacto, NePF, and the proposed method"
-                  width="2400"
-                  height="840"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            </div>
-            <figcaption>
-              <p>
-                The proposed posterior median follows the local crater and ridge morphology along both
-                transects while its predictive interval communicates spatially varying elevation uncertainty.
-              </p>
-            </figcaption>
-          </figure>
-
-          <figure class="result-card result-card-wide cross-section-card">
-            <div class="result-heading">
-              <p class="card-label mars-label">Mars terrain · A–A′ and B–B′</p>
-              <h3>Martian elevation profiles</h3>
-            </div>
-            <div class="result-image-shell">
-              <a class="figure-zoom" href="assets/slides/mars-cross-sections.png" target="_blank" rel="noopener" aria-label="Open the full-size Mars cross-section comparison">
-                <img
-                  src="assets/slides/mars-cross-sections.png"
-                  alt="Mars elevation map with horizontal and vertical cross-section locations and profile comparisons between ground truth, Metashape, Nerfacto, NePF, and the proposed method"
-                  width="2400"
-                  height="840"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            </div>
-            <figcaption>
-              <p>
-                The two profiles show where each baseline diverges from the reference terrain and where the
-                proposed posterior median preserves the dominant topographic structure.
-              </p>
-            </figcaption>
-          </figure>
+            <figure class="result-card">
+              <div class="result-heading">
+                <p class="card-label mars-label">Transects A–A′ and B–B′</p>
+                <h3>Elevation profiles</h3>
+              </div>
+              <div class="result-image-shell">
+                <a class="figure-zoom" href="assets/slides/mars-cross-sections.png" target="_blank" rel="noopener" aria-label="Open the full-size Mars cross-section comparison">
+                  <img
+                    src="assets/slides/mars-cross-sections.png"
+                    alt="Mars elevation map with horizontal and vertical cross-section locations and profile comparisons between ground truth, Metashape, Nerfacto, NePF, and the proposed method"
+                    width="2400"
+                    height="840"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </div>
+              <figcaption>
+                <p>
+                  The two profiles show where each baseline diverges from the reference terrain and where the
+                  proposed posterior median preserves the dominant topographic structure.
+                </p>
+              </figcaption>
+            </figure>
+          </section>
         </div>
       </section>
     </main>
