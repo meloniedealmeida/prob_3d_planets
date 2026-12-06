@@ -330,10 +330,10 @@ h2 {
 }
 
 .data-grid {
-  max-width: 780px;
+  max-width: 1000px;
   margin: 1.5rem auto 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -341,6 +341,12 @@ h2 {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--white);
+}
+
+.data-card-visual img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #03050a;
 }
 
 .card-copy {
@@ -494,6 +500,10 @@ footer {
 
   .data-steps {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
 }
