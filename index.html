@@ -479,6 +479,39 @@
 
             <figure class="result-card">
               <div class="result-heading">
+                <p class="card-label lunar-label">Synchronized lunar descent</p>
+                <h3>RGB, height, error, and uncertainty</h3>
+              </div>
+              <div class="result-image-shell">
+                <a
+                  class="figure-zoom"
+                  href="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open the full-size synchronized Lunar descent"
+                >
+                  <img
+                    src="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif"
+                    alt="Synchronized Lunar descent showing RGB, reconstructed orthogonal height, absolute elevation difference, and predictive uncertainty"
+                    width="1446"
+                    height="432"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </div>
+              <figcaption>
+                <p>
+                  Every panel follows the same descending camera pose: the input RGB frame, our reconstructed
+                  orthogonal height map, absolute elevation difference (AED), and predictive uncertainty.
+                  Magma encodes elevation, inferno highlights larger errors, and viridis makes uncertain regions
+                  easy to identify as the camera approaches the surface.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure class="result-card">
+              <div class="result-heading">
                 <p class="card-label lunar-label">Lunar terrain</p>
                 <h3>Heightmap comparison</h3>
               </div>
@@ -534,6 +567,39 @@
               <h3 id="mars-results-title">Mars results</h3>
               <p>Heightmap accuracy and elevation profiles for the same Martian reconstruction.</p>
             </div>
+
+            <figure class="result-card">
+              <div class="result-heading">
+                <p class="card-label mars-label">Synchronized Mars descent</p>
+                <h3>RGB, height, error, and uncertainty</h3>
+              </div>
+              <div class="result-image-shell">
+                <a
+                  class="figure-zoom"
+                  href="assets/results/mars_descent_rgb_height_aed_uncertainty.gif"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Open the full-size synchronized Mars descent"
+                >
+                  <img
+                    src="assets/results/mars_descent_rgb_height_aed_uncertainty.gif"
+                    alt="Synchronized Mars descent showing RGB, reconstructed height, absolute elevation difference, and predictive uncertainty"
+                    width="1446"
+                    height="432"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </div>
+              <figcaption>
+                <p>
+                  Every panel follows the same descending camera pose: the input RGB frame, our reconstructed
+                  height map, AED, and predictive uncertainty. This synchronized view shows how terrain detail,
+                  reconstruction error, and model confidence evolve together, using magma for elevation, inferno
+                  for error, and viridis for uncertainty.
+                </p>
+              </figcaption>
+            </figure>
 
             <figure class="result-card">
               <div class="result-heading">
