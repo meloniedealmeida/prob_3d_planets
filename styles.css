@@ -220,13 +220,36 @@ h2 {
 }
 
 .overview-grid {
-  max-width: 760px;
+  max-width: 1000px;
   margin-top: 2.25rem;
   margin-right: auto;
   margin-left: auto;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
+}
+
+.overview-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.overview-result-gifs {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.overview-result-card .result-image-shell {
+  padding: 0.3rem;
+}
+
+.overview-copy {
+  width: 100%;
+  max-width: 760px;
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .overview-copy p,
@@ -655,6 +678,10 @@ footer {
     max-width: 560px;
     margin-right: auto;
     margin-left: auto;
+  }
+
+  .overview-showcase {
+    grid-template-columns: 1fr;
   }
 
   .framework-grid {

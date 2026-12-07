@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=20" />
+    <link rel="stylesheet" href="styles.css?v=21" />
   </head>
 
   <body>
@@ -76,21 +76,65 @@
           </div>
 
           <div class="overview-grid">
-            <figure class="deck-figure overview-figure">
-              <a class="figure-zoom" href="assets/slides/method-overview.png" target="_blank" rel="noopener" aria-label="Open the full-size method overview">
-                <img
-                  src="assets/slides/method-overview.png"
-                  alt="Method overview showing fisheye descent images and known inputs mapped to a reconstructed DEM, uncertainty map, and plausible terrain samples"
-                  width="1672"
-                  height="941"
-                  decoding="async"
-                />
-              </a>
-              <figcaption>
-                <strong>Method at a glance.</strong>
-                Select the figure to view it full size.
-              </figcaption>
-            </figure>
+            <div class="overview-showcase">
+              <figure class="deck-figure overview-figure">
+                <a class="figure-zoom" href="assets/slides/method-overview.png" target="_blank" rel="noopener" aria-label="Open the full-size method overview">
+                  <img
+                    src="assets/slides/method-overview.png"
+                    alt="Method overview showing fisheye descent images and known inputs mapped to a reconstructed DEM, uncertainty map, and plausible terrain samples"
+                    width="1672"
+                    height="941"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <strong>Method at a glance.</strong>
+                  Select the figure to view it full size.
+                </figcaption>
+              </figure>
+
+              <div class="overview-result-gifs" aria-label="Animated Lunar and Mars reconstruction results">
+                <figure class="result-card overview-result-card">
+                  <div class="result-image-shell">
+                    <a
+                      class="figure-zoom"
+                      href="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="Open the full-size synchronized Lunar descent result"
+                    >
+                      <img
+                        src="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif"
+                        alt="Synchronized Lunar descent showing RGB, reconstructed orthogonal height, absolute elevation difference, and predictive uncertainty"
+                        width="1446"
+                        height="432"
+                        decoding="async"
+                      />
+                    </a>
+                  </div>
+                </figure>
+
+                <figure class="result-card overview-result-card">
+                  <div class="result-image-shell">
+                    <a
+                      class="figure-zoom"
+                      href="assets/results/mars_descent_rgb_height_aed_uncertainty.gif"
+                      target="_blank"
+                      rel="noopener"
+                      aria-label="Open the full-size synchronized Mars descent result"
+                    >
+                      <img
+                        src="assets/results/mars_descent_rgb_height_aed_uncertainty.gif"
+                        alt="Synchronized Mars descent showing RGB, reconstructed height, absolute elevation difference, and predictive uncertainty"
+                        width="1446"
+                        height="432"
+                        decoding="async"
+                      />
+                    </a>
+                  </div>
+                </figure>
+              </div>
+            </div>
 
             <div class="overview-copy">
               <h3>Abstract</h3>
@@ -475,35 +519,6 @@
             </div>
 
             <figure class="result-card">
-              <div class="result-image-shell">
-                <a
-                  class="figure-zoom"
-                  href="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Open the full-size synchronized Lunar descent"
-                >
-                  <img
-                    src="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif"
-                    alt="Synchronized Lunar descent showing RGB, reconstructed orthogonal height, absolute elevation difference, and predictive uncertainty"
-                    width="1446"
-                    height="432"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-              </div>
-              <figcaption>
-                <p>
-                  Every panel follows the same descending camera pose: the input RGB frame, our reconstructed
-                  orthogonal height map, absolute elevation difference (AED), and predictive uncertainty.
-                  Magma encodes elevation, inferno highlights larger errors, and viridis makes uncertain regions
-                  easy to identify as the camera approaches the surface.
-                </p>
-              </figcaption>
-            </figure>
-
-            <figure class="result-card">
               <div class="result-heading">
                 <p class="card-label lunar-label">Lunar terrain</p>
                 <h3>Heightmap comparison</h3>
@@ -560,35 +575,6 @@
               <h3 id="mars-results-title">Mars results</h3>
               <p>Heightmap accuracy and elevation profiles for the same Martian reconstruction.</p>
             </div>
-
-            <figure class="result-card">
-              <div class="result-image-shell">
-                <a
-                  class="figure-zoom"
-                  href="assets/results/mars_descent_rgb_height_aed_uncertainty.gif"
-                  target="_blank"
-                  rel="noopener"
-                  aria-label="Open the full-size synchronized Mars descent"
-                >
-                  <img
-                    src="assets/results/mars_descent_rgb_height_aed_uncertainty.gif"
-                    alt="Synchronized Mars descent showing RGB, reconstructed height, absolute elevation difference, and predictive uncertainty"
-                    width="1446"
-                    height="432"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-              </div>
-              <figcaption>
-                <p>
-                  Every panel follows the same descending camera pose: the input RGB frame, our reconstructed
-                  height map, AED, and predictive uncertainty. This synchronized view shows how terrain detail,
-                  reconstruction error, and model confidence evolve together, using magma for elevation, inferno
-                  for error, and viridis for uncertainty.
-                </p>
-              </figcaption>
-            </figure>
 
             <figure class="result-card">
               <div class="result-heading">
