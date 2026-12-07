@@ -231,8 +231,8 @@ h2 {
 
 .overview-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
   gap: 1rem;
 }
 
@@ -242,7 +242,7 @@ h2 {
 }
 
 .overview-result-card .result-image-shell {
-  padding: 0.3rem;
+  padding: 0;
 }
 
 .overview-copy {
