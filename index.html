@@ -19,10 +19,10 @@
       property="og:title"
       content="Uncertainty-aware Neural Planetary Reconstruction using Descent-phase Imagery"
     />
-    <meta property="og:image" content="assets/slides/method-overview-lunar.png" />
+    <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=23" />
+    <link rel="stylesheet" href="styles.css?v=24" />
   </head>
 
   <body>
@@ -78,15 +78,32 @@
           <div class="overview-grid">
             <div class="overview-showcase">
               <figure class="deck-figure overview-figure">
-                <a class="figure-zoom" href="assets/slides/method-overview-lunar.png" target="_blank" rel="noopener" aria-label="Open the full-size method overview with Lunar descent inputs">
+                <div
+                  class="method-overview-composite"
+                  role="img"
+                  aria-label="Method overview using four images sampled across the Lunar dataset descent sequence, together with known inputs, reconstructed terrain, uncertainty, and plausible surface samples"
+                >
                   <img
-                    src="assets/slides/method-overview-lunar.png"
-                    alt="Method overview showing four Lunar fisheye descent images and known inputs mapped to a reconstructed DEM, uncertainty map, and plausible terrain samples"
-                    width="1672"
-                    height="941"
+                    class="method-overview-base"
+                    src="assets/slides/method-overview.png"
+                    alt=""
+                    width="1721"
+                    height="914"
                     decoding="async"
                   />
-                </a>
+                  <span class="method-input-slot method-input-slot-1" aria-hidden="true">
+                    <img src="assets/slides/lunar-descent-frame-01.png" alt="" width="512" height="512" decoding="async" />
+                  </span>
+                  <span class="method-input-slot method-input-slot-2" aria-hidden="true">
+                    <img src="assets/slides/lunar-descent-frame-09.png" alt="" width="512" height="512" decoding="async" />
+                  </span>
+                  <span class="method-input-slot method-input-slot-3" aria-hidden="true">
+                    <img src="assets/slides/lunar-descent-frame-18.png" alt="" width="512" height="512" decoding="async" />
+                  </span>
+                  <span class="method-input-slot method-input-slot-4" aria-hidden="true">
+                    <img src="assets/slides/lunar-descent-frame-27.png" alt="" width="512" height="512" decoding="async" />
+                  </span>
+                </div>
               </figure>
 
               <div class="overview-result-gifs" aria-label="Animated Lunar and Mars reconstruction results">

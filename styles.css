@@ -231,7 +231,7 @@ h2 {
 
 .overview-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.186fr) minmax(0, 1fr);
   align-items: start;
   gap: 1rem;
 }
@@ -243,6 +243,51 @@ h2 {
 
 .overview-result-card .result-image-shell {
   padding: 0;
+}
+
+.method-overview-composite {
+  position: relative;
+}
+
+.method-overview-base {
+  width: 100%;
+  height: auto;
+}
+
+.method-input-slot {
+  position: absolute;
+  left: 2.5%;
+  width: 12.38%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.method-input-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.method-input-slot-1 {
+  top: 10.72%;
+  height: 22.54%;
+}
+
+.method-input-slot-2 {
+  top: 33.92%;
+  height: 21.66%;
+}
+
+.method-input-slot-3 {
+  top: 56.24%;
+  height: 19.69%;
+}
+
+.method-input-slot-4 {
+  top: 76.59%;
+  height: 20.13%;
 }
 
 .overview-copy {
