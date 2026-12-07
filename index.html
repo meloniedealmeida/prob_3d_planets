@@ -115,13 +115,13 @@
                   <div class="result-image-shell">
                     <a
                       class="figure-zoom"
-                      href="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif"
+                      href="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif?v=20261207-magma-r"
                       target="_blank"
                       rel="noopener"
                       aria-label="Open the full-size synchronized Lunar descent result"
                     >
                       <img
-                        src="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif"
+                        src="assets/results/lunar_descent_rgb_height_aed_uncertainty.gif?v=20261207-magma-r"
                         alt="Synchronized Lunar descent showing luminance, reconstructed height, error, and predictive uncertainty"
                         width="1446"
                         height="432"
@@ -135,13 +135,13 @@
                   <div class="result-image-shell">
                     <a
                       class="figure-zoom"
-                      href="assets/results/mars_descent_rgb_height_aed_uncertainty.gif"
+                      href="assets/results/mars_descent_rgb_height_aed_uncertainty.gif?v=20261207-magma-r"
                       target="_blank"
                       rel="noopener"
                       aria-label="Open the full-size synchronized Mars descent result"
                     >
                       <img
-                        src="assets/results/mars_descent_rgb_height_aed_uncertainty.gif"
+                        src="assets/results/mars_descent_rgb_height_aed_uncertainty.gif?v=20261207-magma-r"
                         alt="Synchronized Mars descent showing luminance, reconstructed height, error, and predictive uncertainty"
                         width="1446"
                         height="432"
@@ -185,6 +185,13 @@
           <div class="section-heading">
             <h2 id="method-title">Method</h2>
           </div>
+
+          <p class="section-intro">
+            From descent images, valid-pixel masks, known camera geometry, and the Sun position, our method learns
+            a posterior distribution over terrain height and luminance. Samples from this distribution represent
+            plausible surfaces and yield both a median terrain reconstruction and spatially varying uncertainty,
+            rather than a single deterministic heightmap.
+          </p>
 
           <figure class="overview-framework" aria-labelledby="method-title">
             <div class="framework-grid">
