@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=19" />
+    <link rel="stylesheet" href="styles.css?v=20" />
   </head>
 
   <body>
@@ -131,15 +131,14 @@
             <div class="framework-grid">
               <article class="framework-panel">
                 <div class="framework-panel-heading">
-                  <span aria-hidden="true">01</span>
                   <h4>Forward problem</h4>
                 </div>
-                <a class="figure-zoom" href="assets/slides/overview-forward-pixel-rendering.webp" target="_blank" rel="noopener" aria-label="Open the forward pixel-rendering diagram full size">
+                <a class="figure-zoom" href="assets/slides/overview-forward-rendering-pipeline.webp" target="_blank" rel="noopener" aria-label="Open the forward rendering diagram full size">
                   <img
-                    src="assets/slides/overview-forward-pixel-rendering.webp"
-                    alt="Forward rendering process converting a warped height grid through bilinear interpolation into volume density sampled along a camera ray"
+                    src="assets/slides/overview-forward-rendering-pipeline.webp"
+                    alt="Forward model showing a terrain grid rendered into images and the surface-to-volume ray-marching process used to render each pixel"
                     width="1600"
-                    height="900"
+                    height="850"
                     loading="lazy"
                     decoding="async"
                   />
@@ -152,15 +151,14 @@
 
               <article class="framework-panel">
                 <div class="framework-panel-heading">
-                  <span aria-hidden="true">02</span>
-                  <h4>Inverse problem and loss terms</h4>
+                  <h4>Inverse problem</h4>
                 </div>
-                <a class="figure-zoom" href="assets/slides/overview-variational-inference.webp" target="_blank" rel="noopener" aria-label="Open the inverse-problem and loss diagram full size">
+                <a class="figure-zoom" href="assets/slides/overview-inverse-model-objective.webp" target="_blank" rel="noopener" aria-label="Open the inverse-problem diagram full size">
                   <img
-                    src="assets/slides/overview-variational-inference.webp"
-                    alt="Observed descent images, the terrain renderer, posterior approximation, and the two inverse-problem loss terms"
-                    width="1600"
-                    height="640"
+                    src="assets/slides/overview-inverse-model-objective.webp"
+                    alt="Observed descent images, terrain renderer, posterior approximation, and variational objective without the separate loss-terms panel"
+                    width="1484"
+                    height="793"
                     loading="lazy"
                     decoding="async"
                   />
@@ -174,7 +172,6 @@
 
               <article class="framework-panel posterior-family-panel">
                 <div class="framework-panel-heading">
-                  <span aria-hidden="true">03</span>
                   <h4>Four variational posteriors</h4>
                 </div>
                 <div class="posterior-family-grid">
@@ -478,10 +475,6 @@
             </div>
 
             <figure class="result-card">
-              <div class="result-heading">
-                <p class="card-label lunar-label">Synchronized lunar descent</p>
-                <h3>RGB, height, error, and uncertainty</h3>
-              </div>
               <div class="result-image-shell">
                 <a
                   class="figure-zoom"
@@ -569,10 +562,6 @@
             </div>
 
             <figure class="result-card">
-              <div class="result-heading">
-                <p class="card-label mars-label">Synchronized Mars descent</p>
-                <h3>RGB, height, error, and uncertainty</h3>
-              </div>
               <div class="result-image-shell">
                 <a
                   class="figure-zoom"
