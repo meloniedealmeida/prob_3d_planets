@@ -256,20 +256,6 @@ h2 {
   padding: 0;
 }
 
-.overview-comparison-card {
-  width: min(100%, 800px);
-  margin: 0.75rem auto 0;
-}
-
-.overview-comparison-card .result-heading {
-  padding: 0.75rem 0.9rem;
-}
-
-.overview-comparison-card .result-heading h3 {
-  margin: 0;
-  font-size: 0.9rem;
-}
-
 .method-overview-composite {
   position: relative;
 }
