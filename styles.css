@@ -241,8 +241,9 @@ h2 {
   gap: 0.125rem;
 }
 
-.overview-result-heading {
-  padding: 0.0625rem 0.5rem;
+.result-heading.overview-result-heading {
+  padding: 0 0.4rem;
+  border-bottom: 0;
 }
 
 .overview-result-heading h3 {
