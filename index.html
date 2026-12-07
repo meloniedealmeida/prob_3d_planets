@@ -22,7 +22,7 @@
     <meta property="og:image" content="assets/slides/method-overview.png" />
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css?v=24" />
+    <link rel="stylesheet" href="styles.css?v=25" />
   </head>
 
   <body>
@@ -32,7 +32,10 @@
       <header class="publication-header">
         <div class="container publication-content">
           <p class="eyebrow">Planetary surface reconstruction</p>
-          <h1>Uncertainty-aware Neural Planetary Reconstruction using Descent-phase Imagery</h1>
+          <h1>
+            Uncertainty-aware Neural Planetary<br class="title-break" />
+            Reconstruction using Descent-phase Imagery
+          </h1>
 
           <div class="authors" aria-label="Authors">
             <a href="https://meloniedealmeida.github.io/" target="_blank" rel="noopener">Melonie de Almeida</a>
@@ -61,6 +64,7 @@
 
           <nav class="section-tabs" aria-label="Page sections">
             <a href="#overview">Overview</a>
+            <a href="#method">Method</a>
             <a href="#data">Data</a>
             <a href="#results">Results</a>
           </nav>
@@ -173,18 +177,16 @@
               </p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <figure class="overview-framework" aria-labelledby="framework-title">
-            <figcaption class="framework-caption">
-              <p class="card-label">Problem formulation and inference</p>
-              <h3 id="framework-title">From descent images to an uncertainty-aware terrain model</h3>
-              <p>
-                The forward problem maps a terrain model into rendered pixels. The inverse problem uses observed
-                descent images to recover a distribution over surfaces, guided by photometric reconstruction and
-                KL/prior losses. Four posterior families provide progressively more expressive uncertainty models.
-              </p>
-            </figcaption>
+      <section id="method" class="section method-section" aria-labelledby="method-title">
+        <div class="container">
+          <div class="section-heading">
+            <h2 id="method-title">Method</h2>
+          </div>
 
+          <figure class="overview-framework" aria-labelledby="method-title">
             <div class="framework-grid">
               <article class="framework-panel">
                 <div class="framework-panel-heading">
@@ -495,7 +497,9 @@
           <p class="section-intro">
             Results compare deterministic reconstruction, alternative posterior parameterizations, and
             established photogrammetric and neural baselines. AED denotes absolute elevation difference;
-            RED denotes relative elevation difference.
+            RED denotes relative elevation difference. Our prior work,
+            <a class="prior-work-link" href="https://meloniedealmeida.github.io/NePF_page/" target="_blank" rel="noopener">NePF</a>,
+            is included as one of the neural reconstruction baselines.
           </p>
 
           <figure class="result-card result-card-wide">
