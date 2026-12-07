@@ -256,6 +256,20 @@ h2 {
   padding: 0;
 }
 
+.overview-comparison-card {
+  width: min(100%, 800px);
+  margin: 0.75rem auto 0;
+}
+
+.overview-comparison-card .result-heading {
+  padding: 0.75rem 0.9rem;
+}
+
+.overview-comparison-card .result-heading h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
 .method-overview-composite {
   position: relative;
 }
@@ -387,6 +401,10 @@ h2 {
   width: 100%;
   aspect-ratio: 1.9 / 1;
   object-fit: contain;
+}
+
+.framework-panel > .inverse-model-figure img {
+  aspect-ratio: auto;
 }
 
 .framework-panel > p {
