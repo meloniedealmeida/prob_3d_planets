@@ -231,14 +231,24 @@ h2 {
 
 .overview-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1.186fr) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: stretch;
   gap: 1rem;
 }
 
 .overview-result-gifs {
   display: grid;
-  gap: 0.7rem;
+  gap: 0.4rem;
+}
+
+.overview-result-heading {
+  padding: 0.18rem 0.55rem;
+}
+
+.overview-result-heading h3 {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.1;
 }
 
 .overview-result-card .result-image-shell {
